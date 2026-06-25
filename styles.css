@@ -54,6 +54,82 @@
     outline-offset: 2px;
 }
 
+/* --- Base Reset & Desktop Styling Adjustments --- */
+#nav-toggle {
+    display: none; /* Hidden on desktop */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+#nav-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(244, 242, 255, 0.85);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* --- Mobile Media Query --- */
+@media (max-width: 768px) {
+    #site-nav {
+        /* Changes pill size to fit just the hamburger on mobile */
+        padding: 0.6rem 0.8rem; 
+        border-radius: 50%; /* Keeps it a perfect circle when closed */
+    }
+
+    #nav-toggle {
+        display: flex; /* Show button */
+    }
+
+    #nav-links {
+        display: none; /* Hide default layout list */
+        flex-direction: column;
+        gap: 0.5rem;
+        
+        /* Dropdown positioning */
+        position: absolute;
+        top: 60px; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        padding: 0.75rem;
+        
+        /* Replicating your gorgeous frosted-glass aesthetic */
+        background-color: rgba(35, 33, 66, 0.92); 
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(35, 33, 66, 0.4);
+    }
+
+    /* JavaScript will toggle this class */
+    #nav-links.is-open {
+        display: flex;
+    }
+
+    #nav-links a {
+        text-align: center;
+        padding: 0.5rem 1rem;
+    }
+
+    /* --- Hamburger Animation to An "X" --- */
+    #nav-toggle.is-open .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    #nav-toggle.is-open .bar:nth-child(2) {
+        opacity: 0;
+    }
+    #nav-toggle.is-open .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
 /* ===========================
    HERO LINKS (LinkedIn, GitHub)
    =========================== */
