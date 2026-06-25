@@ -1,0 +1,306 @@
+<!--anything non-visible goes in the head, title, meta tags, etc -->
+<!DOCTYPE html> <!--tells the browser to expect HTML5 code-->
+<html lang="en"> <!-- specifies the primary language of the page -->
+
+<head>
+    <meta charset="UTF-8"> <!-- character encoding for the document, UTF-8 is standard -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Nailah's Portfolio
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<!-- NOTE:
+ class: a resuable set of css properties
+ -  An element does not need to have a matching CSS selector
+ id: a unique identifier for a specific element, used for styling or JavaScript targeting.
+ -  An element does not need to have a matching CSS selector, but if it does, the styles will be applied to that element (id can be used for styling, navigation, and JavaScript targeting)
+ -  If there is no CSS selector that matches an element, it creates a navigation anchor that can be linked to with a URL (e.g. #about-me-container)
+ div: a generic container element used to group other elements together, often for styling or layout purposes.
+ p: a paragraph element used to display blocks of text.
+ section: a semantic element used to group related content together, often with a heading.
+ h1: a heading element used for the main title of a page, should only be used once per page for SEO and accessibility reasons.
+ h2: a heading element used for subheadings, can be used multiple times per page to structure content.
+ ul: an unordered list element used to create a list of items with bullet points.
+-->
+
+<body>
+    <nav id="site-nav">
+        <ul id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#tech-stack">Tech Stack</a></li>
+            <li><a href="#experience-leadership">Experience</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <!-- <li><a href="#funtimes">FunTimes</a></li> -->
+        </ul>
+    </nav>
+    <h1 class="headline"> <!-- only use one h1 per page -->
+        Hi I'm Nailah A.
+    </h1>
+
+    <div id="hero-links">
+        <a href="https://www.linkedin.com/in/nailah-abdur-razzaaq" target="_blank" rel="noopener noreferrer" class="hero-link-btn">
+            <i class="devicon-linkedin-plain colored" aria-hidden="true"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/Nalan12" target="_blank" rel="noopener noreferrer" class="hero-link-btn">
+            <i class="devicon-github-original colored" aria-hidden="true"></i>
+            GitHub
+        </a>
+    </div>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div id="about-me-container">
+            <div id="about-text">
+                <div id = "about-text-window"> <!-- this container will clip the text and create a "window" effect -->
+                    <p>
+                        Heyyyy! Welcome to my portfolio. My name is Nailah (Nigh-ee-lah) and I'm a recent graduate from Texas A&M University (Whoop!). I studied Computer Science and I enjoy building software across full stack development, machine learning, and computer graphics.
+
+                        I really like working on projects that let me learn new things and bring ideas to life through code. I care a lot about building things that are both useful and fun to work on.
+
+                        Outside of coding, I am usually watching anime, building side projects, or exploring new tech ideas just for fun. Right now I am working on <strong>DermaMind</strong>, an AI powered skincare assistant that helps people understand their skin and build better skincare routines.
+
+                        Thanks for stopping by and I hope you enjoy looking around my work!
+                    </p>
+                </div>
+                <button id = "read-more-btn">Read More</button> <!-- Button to toggle expanded view of about text -->
+            </div>
+            <div id="about-image-wrapper">
+                <img id="profile-pic" src="pics/swe_headshot.jpg" alt="Profile Picture">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <p>
+            Take a look around...
+        </p>
+
+        <div id="project-status-key">
+            <span class="status-key-item">
+                <span class="carousel-card-status is-finished" role="presentation"></span>
+                Finished
+            </span>
+            <span class="status-key-item">
+                <span class="carousel-card-status is-in-progress" role="presentation"></span>
+                In Progress
+            </span>
+            <span class="status-key-item">
+                <span class="carousel-card-status is-planned" role="presentation"></span>
+                Planned
+            </span>
+        </div>
+
+        <!-- Project container for the carousel
+         -Why do left, viewport, right? Becuase of HTML structure-->
+        <div class="carousel-container" aria-label="Featured projects">
+
+            <button class="carousel-buttons" id="prev-btn" aria-label="Previous Project">
+                <span class="material-symbols-outlined">keyboard_arrow_left</span>
+            </button>
+
+            <div class="carousel-viewport">
+                <ul class="carousel-track" id="carousel-track"></ul>
+            </div>
+
+            <template id="project-card-template">
+                <li class="carousel-card" tabindex="0">
+                    <div class="carousel-card-header">
+                        <h3 class="carousel-card-title"></h3>
+                        <span class="carousel-card-status" role="img" aria-label="Status"></span>
+                    </div>
+                    <div class="carousel-card-body">
+                        <div class="carousel-card-image" aria-hidden="true">
+                            <span class="material-symbols-outlined"></span>
+                        </div>
+                        <p class="carousel-card-description"></p>
+                        <div class="carousel-card-footer">
+                            <ul class="carousel-card-tech"></ul>
+                            <a class="carousel-card-link" href="#">
+                                View
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </template>
+
+            <button class="carousel-buttons" id="next-btn" aria-label="Next Project">
+                <span class="material-symbols-outlined">keyboard_arrow_right</span>
+            </button>
+
+        </div>
+    </section>
+
+    <section id="tech-stack">
+        <h2>Tech Stack</h2>
+
+        <div class="tech-layout">
+            <!-- SELECTOR -->
+            <div class="tech-filter">
+                <select id="tech-category-filter">
+                    <option value="All">All</option>
+                    <option value="ML/AI">ML/AI</option>
+                    <option value="SWE">SWE</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Design">Design</option>
+                    <option value="PM">PM</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- ICON GRID -->
+            <div class="tech-grid" id="tech-grid"></div>
+        </div>
+
+        <template id="tech-item-template">
+            <div class="tech-item" tabindex="0">
+                <!-- <i class="tech-icon"></i> needs to be changed to accomodate non devicon icons -->
+                <span class="tech-fallback-name"></span>
+
+                <div class="tech-tooltip">
+                    <div class="tech-tooltip-header">
+                        <i class="tech-tooltip-icon"></i>
+                        <span class="tech-tooltip-name"></span>
+                    </div>
+                    <div class="tech-tooltip-yoe"></div>
+                    <!-- <ul class="tech-tooltip-projects"></ul>
+                    <span class="tech-tooltip-no-projects">No associated projects</span> -->
+                </div>
+            </div>
+        </template>
+    </section>
+
+    <section id="experience-leadership">
+        <h2>Experience & Leadership</h2>
+
+        <div class="tl-section" id="experience-list">
+            <p class="tl-label">Experience</p>
+            <!-- JS inserts entries here -->
+        </div>
+
+        <div class="tl-section" id="leadership-list">
+            <p class="tl-label">Leadership</p>
+            <!-- JS inserts entries here -->
+        </div>
+
+        <template id="tl-entry-template">
+        <div class="tl-entry" tabindex="0">
+            <div class="tl-logo-col">
+            <div class="tl-logo">
+                <img class="tl-logo-img" src="" alt="">
+            </div>
+            <div class="tl-spine"></div>
+            </div>
+            <div class="tl-card">
+            <div class="tl-card-head">
+                <div class="tl-head-left">
+                <span class="tl-card-head-title"></span>
+                <a class="tl-card-head-org" href="#" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+                <span class="tl-date"></span>
+            </div>
+            <div class="tl-card-body">
+                <ul class="tl-bullets"></ul>
+            </div>
+            </div>
+        </div>
+        </template>
+    </section>
+
+    <section id="awards">
+        <h2>Awards</h2>
+
+        <div class="awards-scroll-container">
+            <div class="awards-track" id="awards-track"></div>
+        </div>
+
+        <template id="award-node-template">
+            <div class="award-node" tabindex="0">
+
+                <div class="award-above">
+                    <div class="award-logo">
+                        <img class="award-logo-img" src="" alt="">
+                    </div>
+                    <span class="award-title"></span>
+                    <span class="award-org"></span>
+                </div>
+
+                <div class="award-dot-row">
+                    <div class="award-dot"></div>
+                </div>
+
+                <div class="award-below">
+                    <span class="award-year"></span>
+                </div>
+            </div>
+        </template>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Feel free to reach out! I'd love to hear from you.</p>
+
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- This is a public key -->
+            <input type="hidden" name="access_key" value="b9d549ef-dfb2-4909-bd8a-d958281513cc">
+            
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <div class="contact-field">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" placeholder="Your email address" required>
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="What's this about?">
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Your message..." required></textarea>
+            </div>
+
+            <button type="submit" id="contact-submit">
+                Send Message
+                <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            </button>
+
+            <div id="form-result" style="margin-top: 15px; font-weight: bold;"></div>
+        </form>
+    </section>
+
+
+    <!-- Note, this script handles the "Read More" functionality, the carousel, and the tech stack section
+     - It is placed at the end of the body so that it can access the DOM (Document Object Model) elements after they have been loaded
+     - Analogy: CSS: Blueprint, HTML: the building, JavaScript: the electricity and plumbing that makes the building functional
+    -->
+    <script src="script.js"></script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,1265 @@
+/* ===========================
+   FLOATING NAV BAR
+   =========================== */
+
+#site-nav {
+    position: fixed;            /* stays in place as the user scrolls */
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* centers it horizontally regardless of screen width */
+    z-index: 100;               /* sits above all other content */
+    background-color: rgba(35, 33, 66, 0.82);
+    backdrop-filter: blur(12px);         /* frosted glass effect */
+    -webkit-backdrop-filter: blur(12px); /* Safari support */
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    box-shadow: 0 8px 24px rgba(35, 33, 66, 0.25);
+}
+
+#nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+#nav-links a {
+    display: block;
+    text-decoration: none;
+    color: rgba(244, 242, 255, 0.75);
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#nav-links a:hover {
+    color: #ffffff;
+    background-color: rgba(244, 242, 255, 0.12);
+}
+
+/* Active section link — JS adds this class as the user scrolls */
+#nav-links a.is-active {
+    color: #ffffff;
+    background-color: var(--accent-violet);
+}
+
+#nav-links a:focus-visible {
+    outline: 2px solid rgba(244, 242, 255, 0.8);
+    outline-offset: 2px;
+}
+
+/* ===========================
+   HERO LINKS (LinkedIn, GitHub)
+   =========================== */
+
+#hero-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: -48px;          /* pulls up closer to the headline */
+    margin-bottom: 80px;
+}
+
+.hero-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 2px solid rgba(35, 33, 66, 0.2);
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px var(--card-bg-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--card-bg-shadow);
+    border-color: var(--accent-violet);
+}
+
+.hero-link-btn:active {
+    transform: scale(0.97);
+}
+
+.hero-link-btn:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+}
+
+.hero-link-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ===========================
+   COLOR PALETTE - ROOT VARIABLES
+   =========================== */
+:root {
+    /* Primary Colors */
+    --page-bg: #f8f8ff;
+    --text-primary: #333333;
+    --text-secondary: #555555;
+
+    /* Header & Borders */
+    --header-text: #312736;
+    --header-border: #312736;
+
+    /* About Section */
+    --profile-border: #faf5fd;
+
+    /* Carousel Colors */
+    --shell-bg: #f9f9f9;
+    --ink: #232142;
+    --ink-soft: rgba(35, 33, 66, 0.7);
+    --card-header-bg: #232142;
+    --card-header-text: #f4f2ff;
+    --card-body-bg: #ffffff;
+    --card-bg-shadow: rgba(35, 33, 66, 0.15);
+    --card-body-shadow: rgba(35, 33, 66, 0.18);
+    --card-tech-bg: rgba(35, 33, 66, 0.07);
+    font-size: var(--h2-size);
+    /* Status Indicators */
+    --status-finished: #3fae6b;
+    --status-progress: #e8a23d;
+    --status-planned: #4c7ef3;
+
+    /* Accent Colors */
+    --accent-coral: #f2553d;
+    --accent-teal: #2bb7a6;
+    --accent-plum: #8c5bc9;
+    --accent-violet: #6c63ff;
+
+    /* Sizes & spacing (use these across layout for consistency) */
+    --base-font: 1rem; /* equals user's default font-size */
+    --h2-size: 2rem; /* ~32px */
+    --p-size: 1.125rem; /* ~18px */
+    font-size: var(--headline-size);
+    --profile-size: clamp(160px, 22vw, 280px);
+    --card-w: clamp(220px, 30vw, 300px);
+    --gutter: 1rem;
+}
+
+/* ===========================
+   GLOBAL & OVERARCHING STYLES
+   =========================== */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    background-color: var(--page-bg);
+    margin: 0;
+    /* padding: 0; */
+    padding-top: 80px;
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-family: "Lora", serif;
+}
+
+h2 {
+    font-family: "Lora", serif;
+    font-size: 32px;
+    border-bottom: 1px solid var(--header-border);
+    padding-bottom: 5px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: 10px 0;
+}
+
+/* ===========================
+   HEADLINE SECTION
+   =========================== */
+.headline {
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 60px;
+    font-style: normal;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+
+/* ===========================
+   ABOUT ME SECTION
+   =========================== */
+#about-me-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+#about-text {
+    flex: 1 1 550px;
+}
+
+#about-image-wrapper {
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+
+#about-text-window {
+    max-height: 120px;
+    overflow: hidden;
+    position: relative;
+    transition: max-height 0.4s ease;
+}
+
+/* Fading gradient vignette at bottom of collapsed text */
+#about-text-window::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(transparent, var(--page-bg));
+    transition: opacity 0.3s ease;
+}
+
+#about-text-window.is-expanded {
+    max-height: 1000px;
+}
+
+#about-text-window.is-expanded::after {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#read-more-btn {
+    background: none;
+    border: 2px solid var(--header-text);
+    color: var(--header-text);
+    padding: 8px 16px;
+    font-size: 16px;
+    font-family: Arial, serif;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#read-more-btn:hover {
+    background-color: var(--header-text);
+    color: #fff;
+}
+
+#profile-pic {
+    width: var(--profile-size);
+    aspect-ratio: 1/1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--profile-border);
+}
+
+/* ===========================
+   PROJECTS/CAROUSEL SECTION
+   =========================== */
+#project-status-key {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.status-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+}
+
+/* Carousel Container */
+.carousel-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--shell-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px var(--card-bg-shadow);
+}
+
+/* Carousel Viewport (scrollable container) */
+.carousel-viewport {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 0;
+    min-height: clamp(320px, 48vh, 420px);
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 10px rgba(35, 33, 66, 0.08);
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding-inline: calc(50% - var(--card-w) / 2);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.carousel-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+/* Carousel Track (holds all cards) */
+.carousel-track {
+    display: flex;
+    gap: 1rem;
+    padding: 28px calc(50% - var(--card-w) / 2) 1rem;
+    box-sizing: border-box;
+    width: max-content;
+    height: 100%;
+    align-items: stretch;
+    margin: 0;
+    list-style: none;
+}
+
+/* Navigation Buttons */
+.carousel-buttons {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ink);
+    width: clamp(32px, 4vw, 48px);
+    height: clamp(32px, 4vw, 48px);
+    transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-buttons .material-symbols-outlined {
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.carousel-buttons:hover:not(:disabled) {
+    color: var(--accent-violet);
+    background-color: rgba(35, 33, 66, 0.06);
+    transform: translateY(-2px);
+}
+
+.carousel-buttons:active:not(:disabled) {
+    transform: scale(0.9);
+}
+
+.carousel-buttons:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+}
+
+.carousel-buttons:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    color: rgb(120, 120, 120);
+    pointer-events: none;
+}
+
+/* Carousel Card Base */
+.carousel-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    flex: 0 0 var(--card-w);
+    border-radius: 14px;
+    background-color: var(--card-body-bg);
+    box-shadow: 0 6px 14px var(--card-bg-shadow);
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: transform 0.35s ease, opacity 0.3s ease, box-shadow 0.35s ease;
+    opacity: 0.6;
+    transform: scale(0.94) rotate(var(--idle-rot, 0deg));
+}
+
+.carousel-card:nth-child(odd) {
+    --idle-rot: -1deg;
+}
+
+.carousel-card:nth-child(even) {
+    --idle-rot: 1deg;
+}
+
+.carousel-card.active {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.04) rotate(0deg);
+    box-shadow: 0 18px 30px -6px rgba(35, 33, 66, 0.35);
+    z-index: 3;
+}
+
+.carousel-card:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Card Header */
+.carousel-card-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--card-header-bg);
+    color: var(--card-header-text);
+}
+
+.carousel-card-title {
+    margin: 0;
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+/* Status Indicator Dot */
+.carousel-card-status {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.carousel-card-status.is-finished {
+    background-color: var(--status-finished);
+    box-shadow: 0 0 6px rgba(63, 174, 107, 0.7);
+}
+
+.carousel-card-status.is-in-progress {
+    background-color: var(--status-progress);
+    box-shadow: 0 0 6px rgba(232, 162, 61, 0.7);
+}
+
+.carousel-card-status.is-planned {
+    background-color: var(--status-planned);
+    box-shadow: 0 0 6px rgba(76, 126, 243, 0.7);
+}
+
+/* Card Body */
+.carousel-card-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem;
+}
+
+/* .carousel-card-image {
+    flex-shrink: 0;
+    width: clamp(40px, 6vw, 52px);
+    height: clamp(40px, 6vw, 52px);
+    border-radius: 12%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background-color: var(--accent-violet);
+    box-shadow: 0 4px 10px var(--card-body-shadow);
+}
+
+.carousel-card-image .material-symbols-outlined {
+    font-size: 26px;
+} */
+
+.carousel-card-image {
+    flex-shrink: 0;
+    width: 100%;
+    height: clamp(100px, 18vh, 140px);
+    border-radius: 10px;
+    overflow: hidden;           /* clips the image to the rounded corners */
+    background-color: var(--shell-bg);
+}
+
+.carousel-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* fills the box, cropping if needed */
+    object-position: center;    /* crops from the center outward */
+    display: block;
+}
+
+/* Fallback icon — shown only when no image exists */
+.carousel-card-image .material-symbols-outlined {
+    display: none;
+    font-size: 26px;
+}
+
+.carousel-card-image.no-image {
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background-color: var(--accent-violet);  /* accent color fallback like before */
+}
+
+.carousel-card-image.no-image .material-symbols-outlined {
+    display: block;
+}
+
+.carousel-card-description {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden; */
+    /* ensure footer sits below when using flex layout */
+    margin-bottom: auto;
+}
+
+/* Card Footer */
+.carousel-card-footer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.carousel-card-tech {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.carousel-card-tech li {
+    background-color: var(--card-tech-bg);
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+}
+
+.carousel-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--accent-violet);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    flex: 0 0 auto;
+    margin-left: 0.5rem;
+}
+
+.carousel-card-link .material-symbols-outlined {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.carousel-card-link:hover {
+    filter: brightness(1.08);
+}
+
+.carousel-card-link:hover .material-symbols-outlined {
+    transform: translateX(2px);
+}
+
+.carousel-card-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+/* Accent Color Variants */
+.carousel-card.accent-violet .carousel-card-image,
+.carousel-card.accent-violet .carousel-card-link {
+    background-color: var(--accent-violet);
+}
+
+.carousel-card.accent-coral .carousel-card-image,
+.carousel-card.accent-coral .carousel-card-link {
+    background-color: var(--accent-coral);
+}
+
+.carousel-card.accent-teal .carousel-card-image,
+.carousel-card.accent-teal .carousel-card-link {
+    background-color: var(--accent-teal);
+}
+
+.carousel-card.accent-plum .carousel-card-image,
+.carousel-card.accent-plum .carousel-card-link {
+    background-color: var(--accent-plum);
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-card,
+    .carousel-buttons,
+    .carousel-card-link,
+    .carousel-card-link .material-symbols-outlined {
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ===========================
+   Tech Stack Section
+   =========================== */
+.tech-layout {
+    display: flex;
+    flex-direction: row; /* selector visually on the left */
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.tech-filter {
+    flex: 0 0 auto;
+    position: sticky;
+    top: 20px;
+}
+
+#tech-category-filter {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    background-color: #ffffff;
+    border: 2px solid var(--header-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--card-bg-shadow);
+}
+
+#tech-category-filter:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 2px;
+}
+
+.tech-grid {
+    flex: 1 1 400px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+
+.tech-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2px;
+    min-height: 80px;
+    box-shadow: 0 4px 10px var(--card-bg-shadow);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Added */
+/* .tech-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+} */
+
+.tech-icon-img {
+  width: 32px;
+  height: 32px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.tech-tooltip-icon-img {
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.tech-item:hover,
+.tech-item:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px var(--card-body-shadow);
+    z-index: 2;
+}
+
+.tech-item i {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.tech-item .tech-fallback-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+/* Tooltip */
+.tech-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    width: max-content;
+    max-width: 220px;
+    background-color: var(--ink);
+    color: var(--card-header-text);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 10px 24px var(--card-bg-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+    text-align: left;
+}
+
+.tech-item:hover .tech-tooltip,
+.tech-item:focus-within .tech-tooltip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tech-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+}
+
+.tech-tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.tech-tooltip-header i {
+    font-size: 1.4rem;
+}
+
+.tech-tooltip-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Lora', serif;
+}
+
+.tech-tooltip-yoe {
+    font-size: 0.75rem;
+    color: rgba(244, 242, 255, 0.75);
+    margin-bottom: 8px;
+}
+
+
+
+.tech-tooltip-projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tech-tooltip-projects li a,
+.tech-tooltip-projects li span {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--accent-violet);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.tech-tooltip-projects li a:hover {
+    filter: brightness(1.15);
+}
+
+.tech-tooltip-no-projects {
+    display: none; /* shown via JS only if no projects exist */
+    font-size: 0.7rem;
+    color: rgba(244, 242, 255, 0.6);
+    font-style: italic;
+}
+
+/* ===========================
+   EXPERIENCE & LEADERSHIP SECTION
+   =========================== */
+
+.tl-section {
+    margin-bottom: 2.5rem;
+}
+
+.tl-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 0 0 12px 56px; /* indented to align with the card, past the logo column */
+    padding: 0;
+}
+
+/* Each row: logo column on the left, card on the right */
+.tl-entry {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+}
+
+.tl-entry:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+    border-radius: 14px;
+}
+
+/* The logo column stacks the logo box and spine line vertically */
+.tl-logo-col {
+    flex: 0 0 40px;         /* fixed width, never shrinks */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tl-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--shell-bg);
+    border: 1px solid rgba(35, 33, 66, 0.12);
+    overflow: hidden;       /* clips the image to the rounded box */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tl-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;           /* breathing room so logos don't touch the edge */
+}
+
+/* Vertical line connecting entries in the same group */
+.tl-spine {
+    width: 2px;
+    flex: 1;                /* grows to fill the remaining height of the logo column */
+    min-height: 16px;
+    background-color: rgba(35, 33, 66, 0.12);
+    margin-top: 4px;
+    border-radius: 1px;
+}
+
+/* JS adds this to the last entry in each group */
+.tl-spine.is-hidden {
+    visibility: hidden;
+}
+
+.tl-card {
+    flex: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px var(--card-bg-shadow);
+}
+
+/* Dark header bar — matches carousel card header */
+.tl-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--card-header-bg);  /* #232142 */
+    color: var(--card-header-text);            /* #f4f2ff */
+}
+
+.tl-head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;           /* allows text to wrap inside flex without overflow */
+}
+
+.tl-card-head-title {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+/* Org name — either a plain span or an <a>, styled identically */
+a.tl-card-head-org {
+    color: rgba(244, 242, 255, 0.7);
+    text-decoration: none;
+}
+
+a.tl-card-head-org:hover {
+    color: rgba(244, 242, 255, 1);
+    text-decoration: underline;
+}
+
+a.tl-card-head-org:focus-visible {
+    outline: 2px solid rgba(244, 242, 255, 0.8);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.tl-card-head-org {
+    font-size: 0.8rem;
+    color: rgba(244, 242, 255, 0.7);
+}
+
+.tl-date {
+    font-size: 0.75rem;
+    color: rgba(244, 242, 255, 0.6);
+    white-space: nowrap;    /* date never line-breaks */
+    flex-shrink: 0;
+}
+
+/* White body — matches carousel card body */
+.tl-card-body {
+    background-color: var(--card-body-bg);
+    padding: 0.9rem;
+}
+
+.tl-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tl-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-left: 16px;
+    position: relative;     /* anchors the ::before dot */
+}
+
+/* Colored dot — inherits --entry-accent set on the parent .tl-entry */
+.tl-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--entry-accent);
+}
+
+/* Accent variants — JS adds one of these classes to each .tl-entry.
+   Each sets --entry-accent, which the bullet dots inherit via CSS cascade */
+.tl-entry.accent-violet { --entry-accent: var(--accent-violet); }
+.tl-entry.accent-coral  { --entry-accent: var(--accent-coral);  }
+.tl-entry.accent-teal   { --entry-accent: var(--accent-teal);   }
+.tl-entry.accent-plum   { --entry-accent: var(--accent-plum);   }
+
+/* ===========================
+   AWARDS TIMELINE
+   =========================== */
+
+.awards-scroll-container {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-block: 1.5rem;      /* was 1rem */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.awards-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.awards-track {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    position: relative;
+    width: max-content;
+    padding-inline: 48px;
+    margin-inline: auto;
+}
+
+.awards-track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 72px;               /* was 52px — recalculated: award-below(56px) + half dot-row(16px) */
+    height: 2px;
+    background-color: rgba(35, 33, 66, 0.15);
+    z-index: 0;
+}
+
+.award-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;               /* was 140px */
+    flex-shrink: 0;
+    cursor: default;
+    position: relative;
+}
+
+.award-node:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+.award-above {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;                   /* was 6px */
+    padding-bottom: 16px;       /* was 12px */
+    text-align: center;
+}
+
+.award-logo {
+    width: 52px;                /* was 36px */
+    height: 52px;               /* was 36px */
+    border-radius: 10px;        /* was 8px */
+    background-color: var(--shell-bg);
+    border: 1px solid rgba(35, 33, 66, 0.12);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.award-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;               /* was 3px */
+}
+
+.award-title {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;         /* was 0.8rem */
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.award-org {
+    font-size: 0.82rem;         /* was 0.7rem */
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.award-dot-row {
+    height: 32px;               /* was 24px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+}
+
+.award-dot {
+    width: 16px;                /* was 12px */
+    height: 16px;               /* was 12px */
+    border-radius: 50%;
+    background-color: var(--accent-violet);
+    border: 2px solid var(--page-bg);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.award-node.accent-violet .award-dot { background-color: var(--accent-violet); }
+.award-node.accent-coral  .award-dot { background-color: var(--accent-coral);  }
+.award-node.accent-teal   .award-dot { background-color: var(--accent-teal);   }
+.award-node.accent-plum   .award-dot { background-color: var(--accent-plum);   }
+
+.award-node:hover .award-dot,
+.award-node:focus-visible .award-dot {
+    transform: scale(1.4);
+}
+
+.award-below {
+    height: 56px;               /* was 40px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;          /* was 8px */
+}
+
+.award-year {
+    font-size: 0.92rem;         /* was 0.78rem */
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+}
+
+/* ===========================
+   CONTACT SECTION
+   =========================== */
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 540px;           /* left-aligned, but not full section width */
+    margin-top: 1.5rem;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-field label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+}
+
+.contact-field input,
+.contact-field textarea {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background-color: #ffffff;
+    border: 2px solid rgba(35, 33, 66, 0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: border-color 0.2s ease;
+    resize: none;               /* prevents textarea from being manually resized */
+    width: 100%;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    outline: none;              /* we draw our own focus ring via border-color */
+    border-color: var(--accent-violet);
+}
+
+#contact-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;     /* left-aligns the button, doesn't stretch full width */
+    background-color: var(--ink);
+    color: var(--card-header-text);
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#contact-submit .material-symbols-outlined {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+#contact-submit:hover {
+    background-color: var(--accent-violet);
+    transform: translateY(-2px);
+}
+
+#contact-submit:hover .material-symbols-outlined {
+    transform: translateX(3px);  /* icon slides right on hover */
+}
+
+#contact-submit:active {
+    transform: scale(0.97);
+}
+
+#contact-submit:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+}

@@ -1,0 +1,195 @@
+{
+    "experience": [
+    {
+    "id": "avll-research-assistant",
+
+            "title": "Research Assistant",
+
+            "organization": "Advanced Vision & Learning Lab",
+
+            "dateStart": "2025-01",
+
+            "dateEnd": "2025-04",
+
+            "logo": "icons/tamudec.jpg",
+
+            "website": "https://avll.engr.tamu.edu/people/nailah-abdur-razzaaq/",
+
+            "bullets": [
+                "Researched and proposed a synthetic 3D scene generation workflow using Blender-based pipelines, helping establish preliminary procedures for scalable dataset creation in 3D scene understanding.",
+                "Investigated pseudo-RGB channel manipulation techniques to model plant health indicators, informing feasibility analysis for multispectral simulation strategies.",
+                "Conducted structured literature reviews and technical synthesis to support collaborative research and guide experimental design decisions."
+            ],
+
+            "photos": []
+        },
+
+        {
+            "id": "ai4all-student-data-scientist",
+
+            "title": "Student Data Scientist (Accelerator)",
+
+            "organization": "AI4ALL",
+
+            "dateStart": "2023-09",
+
+            "dateEnd": "2024-05",
+
+            "logo": "icons/ai4all.png",
+
+            "website": "https://ai-4-all.org",
+
+            "bullets": [
+                "Built an end-to-end deep learning pipeline using ResNet-50 on 50,000+ mammogram images, achieving 98.17% test accuracy for breast cancer classification.",
+                "Optimized model training workflows through hyperparameter tuning and learning rate scheduling to improve binary classification performance.",
+                "Designed bias-reduction methodologies to improve model fairness and generalizability across diverse datasets."
+            ],
+
+            "photos": []
+        }
+    ],
+
+    "leadership": [
+        {
+            "id": "nsbe-telecommunications-chair",
+
+            "title": "Telecommunications Chair",
+
+            "organization": "National Society of Black Engineers",
+
+            "dateStart": "2024-04",
+
+            "dateEnd": "2025-05",
+
+            "logo": "icons/NSBE.png",
+
+            "website": "https://www.nsbe.org",
+
+            "bullets": [
+                "Boosted chapter resource utilization by 30% through development of the Opportunity Bank, centralizing recruiter postings and internship leads for 200+ active members.",
+                "Redesigned the Texas A&M NSBE chapter website, improving UI/UX, navigation, and visual appeal.",
+                "Collaborated with recruiters to feature exclusive corporate opportunities for chapter members."
+            ],
+
+            "photos": []
+        },
+
+        {
+            "id": "aggie-coding-club-game-development-team",
+
+            "title": "Game Development Team Member",
+
+            "organization": "Aggie Coding Club",
+
+            "dateStart": "2022-08",
+
+            "dateEnd": "2022-12",
+
+            "logo": "icons/acc.jpg",
+
+            "website": "https://www.aggiecodingclub.com/",
+
+            "bullets": [],
+
+            "photos": []
+        },
+
+        {
+            "id": "swe-fundraising-committee",
+
+            "title": "Fundraising Committee Member",
+
+            "organization": "Society of Women Engineers",
+
+            "dateStart": "2021-08",
+
+            "dateEnd": "2022-05",
+
+            "logo": "icons/swe.png",
+
+            "website": "https://swe.org",
+
+            "bullets": [
+                "Organized fundraising events and donation drives supporting chapter outreach and programming.",
+                "Promoted events through digital flyers and peer outreach.",
+                "Helped increase event attendance by 22%."
+            ],
+
+            "photos": []
+        }
+    ],
+
+    "awards": [
+        {
+            "id": "nsbe-hackathon-2024",
+
+            "title": "1st Place Hack-A-Thon",
+
+            "organization": "NSBE 50th National Convention",
+
+            "date": "2024",
+
+            "logo": "icons/NSBE.png",
+
+            "bullets": [
+                "Awarded first place in the national Hack-A-Thon competition."
+            ],
+
+            "photos": []
+        },
+
+        {
+            "id": "nsbe-elevator-pitch-national-2024",
+
+            "title": "3rd Place Elevator Pitch Competition",
+
+            "organization": "NSBE 50th National Convention",
+
+            "date": "2024",
+
+            "logo": "icons/NSBE.png",
+
+            "bullets": [
+                "Placed third in the national elevator pitch competition."
+            ],
+
+            "photos": []
+        },
+
+        {
+            "id": "nsbe-elevator-pitch-region-v-2023",
+
+            "title": "1st Place Elevator Pitch Competition",
+
+            "organization": "NSBE Region V Fall Conference",
+
+            "date": "2023",
+
+            "logo": "icons/NSBE.png",
+
+            "bullets": [
+                "Won first place in the regional elevator pitch competition."
+            ],
+
+            "photos": []
+        },
+
+        {
+            "id": "ron-sasse-housing-scholarship",
+
+            "title": "Ron Sasse Housing Scholarship",
+
+            "organization": "Texas A&M University",
+
+            "date": "2021",
+
+            "logo": "images/logos/tamudec.png",
+
+            "bullets": [
+                "Recipient of the Ron Sasse Housing Scholarship."
+            ],
+
+            "photos": []
+        }
+    ]
+}

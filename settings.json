@@ -1,0 +1,8 @@
+{
+  "workbench.colorTheme": "Default Dark Modern",
+  "editor.fontSize": 14,      // <-- Make sure there is a comma here!
+
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}                             // <-- No comma on the very last item

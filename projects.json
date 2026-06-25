@@ -1,0 +1,126 @@
+[
+  {
+    "id": "dermamind",
+    "title": "DermaMind Skincare Assistant",
+    "description": "A dermatologist in your pocket",
+    "status": "in progress",
+    "image": "",
+    "technologies": [
+      "Coming soon"
+    ],
+    "link": ""
+  },
+  {
+    "id": "pet-pantry",
+    "title": "Pet Pantry Inventory System",
+    "description": "A full-stack inventory management system for Aggieland Humane Society's Pet Pantry featuring secure REST APIs, inventory tracking, and automated threshold alerts.",
+    "status": "Complete",
+    "image": "pics/aggielandhumane.jpg",
+    "technologies": [
+      "nodejs",
+      "postgresql",
+      "javascript",
+      "typescript",
+      "git"
+    ],
+    "link": "https://github.com/FetchTech482/pet-pantry-docs"
+  },
+  {
+    "id": "job-tracker",
+    "title": "AI-Assisted Job Tracker",
+    "description": "An AI-powered job application tracker using Google Apps Script and OpenAI APIs to automatically categorize job postings and extract application details.",
+    "status": "Complete",
+    "image": "",
+    "technologies": [
+      "javascript",
+      "openai",
+      "google-apps-script",
+      "llm"
+    ],
+    "link": ""
+  },
+  {
+    "id": "synthetic-scene-generation",
+    "title": "Synthetic Scene Generation Pipeline",
+    "description": "Automated Blender workflows for generating synthetic 3D scenes supporting 3D scene understanding research.",
+    "status": "Complete",
+    "image": "icons/tamudec.jpg",
+    "technologies": [
+      "python",
+      "blender"
+    ],
+    "link": "https://avll.engr.tamu.edu/people/nailah-abdur-razzaaq/"
+  },
+  {
+    "id": "lora-emotion-classifier",
+    "title": "Emotion Classification with LoRA Fine-Tuning",
+    "description": "A GPT-2 transformer model using Parameter-Efficient Fine-Tuning (LoRA) for emotion classification and evaluated performance using accuracy and weighted F1 metrics.",
+    "status": "Complete",
+    "image": "icons/gwc.jpg",
+    "technologies": [
+      "python",
+      "huggingface",
+      "pytorch",
+      "transformers",
+      "lora",
+      "machine-learning"
+    ],
+    "link": ""
+  },
+  {
+    "id": "mammogram-classification",
+    "title": "Mammogram Classification Pipeline",
+    "description": "A deep learning pipeline using ResNet-50 to classify mammogram images, achieving 98.17% test accuracy across a dataset of over 50,000 images.",
+    "status": "Complete",
+    "image": "icons/ai4all.png",
+    "technologies": [
+      "python",
+      "tensorflow",
+      "numpy",
+      "pandas"
+    ],
+    "link": "https://github.com/Nalan12/AI4ALL_Project"
+  },
+  {
+    "id": "technical-director-project",
+    "title": "Technical Direction: Scene Study",
+    "description": "A production-style 3D scene, balancing visual quality, performance, and artistic intent.",
+    "status": "Complete",
+    "image": null,
+    "technologies": [
+      "renderman",
+      "unity"
+    ],
+    "link": "youtube.com/watch?v=9jDrSx8gFk0&feature=youtu.be"
+  },
+  {
+    "id": "deferred-renderer",
+    "title": "Deferred Rendering Engine",
+    "description": "A real-time deferred rendering engine implementing advanced lighting techniques and optimized graphics performance using OpenGL and GLSL.",
+    "status": "Complete",
+    "image": "",
+    "technologies": [
+      "cpp",
+      "opengl",
+      "glsl",
+      "git"
+    ],
+    "link": ""
+  },
+  {
+    "id": "server-framework",
+    "title": "Multi-Threaded Server Framework",
+    "description": "A concurrent server framework in C++ utilizing multi-threading techniques to improve request handling efficiency and reduce runtime by 30%.",
+    "status": "Complete",
+    "image": "",
+    "technologies": [
+      "cpp",
+      "multithreading",
+      "tcp-ip",
+      "linux",
+      "cmake",
+      "git"
+    ],
+    "link": ""
+  }
+]

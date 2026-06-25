@@ -1,0 +1,393 @@
+[
+    {
+        "id": "adobe-creative-suite",
+        "displayName": "Adobe Creative Suite",
+        "categories": ["Design"],
+        "icon": "icons/adobe.png",
+        "yoe": 2,
+        "projects": []
+    },
+    {
+        "id": "bash",
+        "displayName": "Bash",
+        "categories": ["SWE"],
+        "icon": "devicon-bash-plain colored",
+        "yoe": 2,
+        "projects": ["pet-pantry", "server-framework", "deferred-renderer"]
+    },
+    {
+        "id": "blender",
+        "displayName": "Blender",
+        "categories": ["Design"],
+        "icon": "devicon-blender-original colored",
+        "yoe": 1,
+        "projects": ["synthetic-scene-generation"]
+    },
+    {
+        "id": "c",
+        "displayName": "C",
+        "categories": ["SWE"],
+        "icon": "devicon-c-original colored",
+        "yoe": 1,
+        "projects": ["server-framework"]
+    },
+    {
+        "id": "csharp",
+        "displayName": "C#",
+        "categories": ["SWE"],
+        "icon": "devicon-csharp-plain colored",
+        "yoe": 1,
+        "projects": ["deferred-renderer"]
+    },
+    {
+        "id": "cplusplus",
+        "displayName": "C++",
+        "categories": ["SWE"],
+        "icon": "devicon-cplusplus-plain colored",
+        "yoe": 3,
+        "projects": ["deferred-renderer", "server-framework"]
+    },
+    {
+        "id": "canva",
+        "displayName": "Canva",
+        "categories": ["Design"],
+        "icon": "devicon-canva-original colored",
+        "yoe": 2,
+        "projects": ["coming soon"]
+    },
+    {
+        "id": "cmake",
+        "displayName": "CMake",
+        "categories": ["SWE"],
+        "icon": "devicon-cmake-plain colored",
+        "yoe": 2,
+        "projects": ["deferred-renderer"]
+    },
+    {
+        "id": "colab",
+        "displayName": "Colab",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-googlecolab-plain colored",
+        "yoe": 3,
+        "projects": ["mammogram-classification", "synthetic-scene-generation", "lora-emotion-classifier"]
+    },
+    {
+        "id": "css",
+        "displayName": "CSS",
+        "categories": ["SWE"],
+        "icon": "devicon-css3-plain colored",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "eslint",
+        "displayName": "ESlint",
+        "categories": ["SWE"],
+        "icon": "devicon-eslint-plain colored",
+        "yoe": 1,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "expressjs",
+        "displayName": "Express.js",
+        "categories": ["SWE"],
+        "icon": "devicon-express-original colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "figma",
+        "displayName": "Figma",
+        "categories": ["Design"],
+        "icon": "devicon-figma-plain colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "glsl",
+        "displayName": "GLSL",
+        "categories": ["Other"],
+        "icon": null,
+        "yoe": 0.5,
+        "projects": ["deferred-renderer"]
+    },
+    {
+        "id": "github",
+        "displayName": "GitHub",
+        "categories": ["SWE"],
+        "icon": "devicon-github-original colored",
+        "yoe": 3,
+        "projects": ["deferred-renderer", "mammogram-classification","pet-pantry", "server-framework"]
+    },
+    {
+        "id": "hack-assembly",
+        "displayName": "HACK Assembly",
+        "categories": ["SWE"],
+        "icon": null,
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "html",
+        "displayName": "HTML",
+        "categories": ["SWE"],
+        "icon": "devicon-html5-plain colored",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "java",
+        "displayName": "Java",
+        "categories": ["SWE"],
+        "icon": "devicon-java-plain colored",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "javascript",
+        "displayName": "JavaScript",
+        "categories": ["SWE"],
+        "icon": "devicon-javascript-plain colored",
+        "yoe": 3,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "jira",
+        "displayName": "Jira",
+        "categories": ["SWE", "PM"],
+        "icon": "devicon-jira-plain colored",
+        "yoe": 1,
+        "projects": []
+    },
+    {
+        "id": "json",
+        "displayName": "JSON",
+        "categories": ["SWE"],
+        "icon": "",
+        "yoe": 3,
+        "projects": ["personal-portfolio"]
+    },
+    {
+        "id": "jupyter",
+        "displayName": "Jupyter",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-jupyter-plain colored",
+        "yoe": 2,
+        "projects": ["lora-emotion-classifier", "mammogram-classification"]
+    },
+    {
+        "id": "kaggle",
+        "displayName": "Kaggle",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "icons/kaggle.png",
+        "yoe": 0.5,
+        "projects": ["lora-emotion-classifier"]
+    },
+    {
+        "id": "keras",
+        "displayName": "Keras",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-keras-plain colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "linux-unix",
+        "displayName": "Linux/Unix",
+        "categories": ["SWE"],
+        "icon": "devicon-linux-plain colored",
+        "yoe": 3,
+        "projects": ["server-framework", "deferred-renderer"]
+    },
+    {
+        "id": "matplotlib",
+        "displayName": "Matplotlib",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-matplotlib-plain colored",
+        "yoe": 0.5,
+        "projects": ["lora-emotion-classifier"]
+    },
+    {
+        "id": "maya",
+        "displayName": "Maya",
+        "categories": ["Design"],
+        "icon": "devicon-maya-plain colored",
+        "yoe": 0.5,
+        "projects": ["technical-director-project"]
+    },
+    {
+        "id": "microsoft-365",
+        "displayName": "Microsoft 365 Suite",
+        "categories": ["Other"],
+        "icon": "icons/microsoft.png",
+        "yoe": 5,
+        "projects": []
+    },
+    {
+        "id": "nextjs",
+        "displayName": "Next.js",
+        "categories": ["SWE"],
+        "icon": "devicon-nextjs-plain colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "nodejs",
+        "displayName": "Node.js",
+        "categories": ["SWE"],
+        "icon": "devicon-nodejs-plain colored",
+        "yoe": 1,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "npm",
+        "displayName": "npm",
+        "categories": ["SWE"],
+        "icon": "icons/npm.png",
+        "yoe": 0.5,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "numpy",
+        "displayName": "NumPy",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-numpy-plain colored",
+        "yoe": 1,
+        "projects": []
+    },
+    {
+        "id": "opencv",
+        "displayName": "OpenCV",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-opencv-plain colored",
+        "yoe": 0.5,
+        "projects": ["synthetic-scene-generation"]
+    },
+    {
+        "id": "opengl",
+        "displayName": "OpenGL",
+        "categories": ["Other"],
+        "icon": "icons/opengl.png",
+        "yoe": 0.5,
+        "projects": ["deferred-renderer"]
+    },
+    {
+        "id": "pandas",
+        "displayName": "pandas",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-pandas-plain colored",
+        "yoe": 1,
+        "projects": []
+    },
+    {
+        "id": "python",
+        "displayName": "Python",
+        "categories": ["SWE", "ML/AI", "Data Science"],
+        "icon": "devicon-python-plain colored",
+        "yoe": 5,
+        "projects": [
+            "mammogram-classification",
+            "synthetic-scene-generation",
+            "lora-emotion-classifier",
+            "pet-pantry",
+            "mammogram-classification",
+            "synthetic-scene-generation"
+        ]
+    },
+    {
+        "id": "pytorch",
+        "displayName": "PyTorch",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-pytorch-plain colored",
+        "yoe": 1,
+        "projects": ["lora-emotion-classifier"]
+    },
+    {
+        "id": "r",
+        "displayName": "R",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-r-plain colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "react",
+        "displayName": "React",
+        "categories": ["SWE"],
+        "icon": "devicon-react-original colored",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "renderman",
+        "displayName": "RenderMan",
+        "categories": ["Other"],
+        "icon": "icons/renderman.png",
+        "yoe": 0.5,
+        "projects": ["technical-director-project"]
+    },
+    {
+        "id": "replit",
+        "displayName": "Replit",
+        "categories": ["SWE"],
+        "icon": "devicon-replit-original colored",
+        "yoe": 1,
+        "projects": []
+    },
+    {
+        "id": "scikitlearn",
+        "displayName": "Scikit-learn",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "devicon-scikitlearn-plain colored",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "seaborn",
+        "displayName": "Seaborn",
+        "categories": ["ML/AI", "Data Science"],
+        "icon": "icons/seaborn.svg",
+        "yoe": 0.5,
+        "projects": []
+    },
+    {
+        "id": "sql",
+        "displayName": "SQL",
+        "categories": ["SWE"],
+        "icon": "",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "postgresql",
+        "displayName": "PostgreSQL",
+        "categories": ["SWE"],
+        "icon": "devicon-postgresql-plain colored",
+        "yoe": 2,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "typescript",
+        "displayName": "TypeScript",
+        "categories": ["SWE"],
+        "icon": "devicon-typescript-plain colored",
+        "yoe": 0.5,
+        "projects": ["pet-pantry"]
+    },
+    {
+        "id": "unity",
+        "displayName": "Unity",
+        "categories": ["Other"],
+        "icon": "devicon-unity-plain colored",
+        "yoe": 0.5,
+        "projects": ["technical-director-project"]
+    },
+    {
+        "id": "visualstudio",
+        "displayName": "Visual Studio",
+        "categories": ["SWE"],
+        "icon": "devicon-visualstudio-plain colored",
+        "yoe": 3,
+        "projects": []
+    }
+]
