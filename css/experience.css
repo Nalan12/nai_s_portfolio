@@ -1,0 +1,178 @@
+/* ===========================
+   EXPERIENCE & LEADERSHIP SECTION
+   =========================== */
+
+.tl-section {
+    margin-bottom: 2.5rem;
+}
+
+.tl-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 0 0 12px 56px; /* indented to align with the card, past the logo column */
+    padding: 0;
+}
+
+/* Each row: logo column on the left, card on the right */
+.tl-entry {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+}
+
+.tl-entry:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+    border-radius: 14px;
+}
+
+/* The logo column stacks the logo box and spine line vertically */
+.tl-logo-col {
+    flex: 0 0 40px;         /* fixed width, never shrinks */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tl-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: var(--shell-bg);
+    border: 1px solid rgba(35, 33, 66, 0.12);
+    overflow: hidden;       /* clips the image to the rounded box */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tl-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;           /* breathing room so logos don't touch the edge */
+}
+
+/* Vertical line connecting entries in the same group */
+.tl-spine {
+    width: 2px;
+    flex: 1;                /* grows to fill the remaining height of the logo column */
+    min-height: 16px;
+    background-color: rgba(35, 33, 66, 0.12);
+    margin-top: 4px;
+    border-radius: 1px;
+}
+
+/* JS adds this to the last entry in each group */
+.tl-spine.is-hidden {
+    visibility: hidden;
+}
+
+.tl-card {
+    flex: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px var(--card-bg-shadow);
+}
+
+/* Dark header bar — matches carousel card header */
+.tl-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--card-header-bg);  /* #232142 */
+    color: var(--card-header-text);            /* #f4f2ff */
+}
+
+.tl-head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;           /* allows text to wrap inside flex without overflow */
+}
+
+.tl-card-head-title {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+/* Org name — either a plain span or an <a>, styled identically */
+a.tl-card-head-org {
+    color: rgba(244, 242, 255, 0.7);
+    text-decoration: none;
+}
+
+a.tl-card-head-org:hover {
+    color: rgba(244, 242, 255, 1);
+    text-decoration: underline;
+}
+
+a.tl-card-head-org:focus-visible {
+    outline: 2px solid rgba(244, 242, 255, 0.8);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.tl-card-head-org {
+    font-size: 0.8rem;
+    color: rgba(244, 242, 255, 0.7);
+}
+
+.tl-date {
+    font-size: 0.75rem;
+    color: rgba(244, 242, 255, 0.6);
+    white-space: nowrap;    /* date never line-breaks */
+    flex-shrink: 0;
+}
+
+/* White body — matches carousel card body */
+.tl-card-body {
+    background-color: var(--card-body-bg);
+    padding: 0.9rem;
+}
+
+.tl-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tl-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-left: 16px;
+    position: relative;     /* anchors the ::before dot */
+}
+
+/* Colored dot — inherits --entry-accent set on the parent .tl-entry */
+.tl-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--entry-accent);
+}
+
+/* Accent variants — JS adds one of these classes to each .tl-entry.
+   Each sets --entry-accent, which the bullet dots inherit via CSS cascade */
+.tl-entry.accent-violet { --entry-accent: var(--accent-violet); }
+.tl-entry.accent-coral  { --entry-accent: var(--accent-coral);  }
+.tl-entry.accent-teal   { --entry-accent: var(--accent-teal);   }
+.tl-entry.accent-plum   { --entry-accent: var(--accent-plum);   }
+

@@ -1,0 +1,84 @@
+/* ===========================
+   CONTACT SECTION
+   =========================== */
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 540px;           /* left-aligned, but not full section width */
+    margin-top: 1.5rem;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-field label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+}
+
+.contact-field input,
+.contact-field textarea {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background-color: #ffffff;
+    border: 2px solid rgba(35, 33, 66, 0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: border-color 0.2s ease;
+    resize: none;               /* prevents textarea from being manually resized */
+    width: 100%;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    outline: none;              /* we draw our own focus ring via border-color */
+    border-color: var(--accent-violet);
+}
+
+#contact-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;     /* left-aligns the button, doesn't stretch full width */
+    background-color: var(--ink);
+    color: var(--card-header-text);
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#contact-submit .material-symbols-outlined {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+#contact-submit:hover {
+    background-color: var(--accent-violet);
+    transform: translateY(-2px);
+}
+
+#contact-submit:hover .material-symbols-outlined {
+    transform: translateX(3px);  /* icon slides right on hover */
+}
+
+#contact-submit:active {
+    transform: scale(0.97);
+}
+
+#contact-submit:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+}

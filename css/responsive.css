@@ -1,0 +1,37 @@
+@media (max-width: 768px) {
+    section {
+        padding-inline: 16px;
+    }
+
+    .headline {
+        font-size: clamp(2.25rem, 8vw, 3.75rem);
+        margin-top: 72px;
+        margin-bottom: 64px;
+    }
+
+    .carousel-container {
+        padding-inline: 0.5rem;
+    }
+
+    .carousel-buttons {
+        width: 32px;
+        height: 32px;
+    }
+
+    .tech-layout {
+        gap: 1rem;
+    }
+
+    .tech-filter {
+        position: static;
+    }
+
+    .tl-card-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tl-date {
+        white-space: normal;
+    }
+}

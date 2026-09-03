@@ -1,0 +1,30 @@
+:root {
+	--page-bg: #f8f8ff;
+	--text-primary: #333333;
+	--text-secondary: #555555;
+	--header-text: #312736;
+	--header-border: #312736;
+	--profile-border: #faf5fd;
+	--shell-bg: #f9f9f9;
+	--ink: #232142;
+	--ink-soft: rgba(35, 33, 66, 0.7);
+	--card-header-bg: #232142;
+	--card-header-text: #f4f2ff;
+	--card-body-bg: #ffffff;
+	--card-bg-shadow: rgba(35, 33, 66, 0.15);
+	--card-body-shadow: rgba(35, 33, 66, 0.18);
+	--card-tech-bg: rgba(35, 33, 66, 0.07);
+	--status-finished: #3fae6b;
+	--status-progress: #e8a23d;
+	--status-planned: #4c7ef3;
+	--accent-coral: #f2553d;
+	--accent-teal: #2bb7a6;
+	--accent-plum: #8c5bc9;
+	--accent-violet: #6c63ff;
+	--base-font: 1rem;
+	--h2-size: 2rem;
+	--p-size: 1.125rem;
+	--profile-size: clamp(160px, 22vw, 280px);
+	--card-w: clamp(220px, 30vw, 300px);
+	--gutter: 1rem;
+}

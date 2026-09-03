@@ -1,0 +1,201 @@
+/* ===========================
+   Tech Stack Section
+   =========================== */
+.tech-layout {
+    display: flex;
+    flex-direction: row; /* selector visually on the left */
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.tech-filter {
+    flex: 0 0 auto;
+    position: sticky;
+    top: 20px;
+}
+
+#tech-category-filter {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    background-color: #ffffff;
+    border: 2px solid var(--header-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--card-bg-shadow);
+}
+
+#tech-category-filter:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 2px;
+}
+
+.tech-grid {
+    flex: 1 1 400px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+
+.tech-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2px;
+    min-height: 80px;
+    box-shadow: 0 4px 10px var(--card-bg-shadow);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Added */
+/* .tech-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+} */
+
+.tech-icon-img {
+  width: 32px;
+  height: 32px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.tech-tooltip-icon-img {
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.tech-item:hover,
+.tech-item:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px var(--card-body-shadow);
+    z-index: 2;
+}
+
+.tech-item i {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.tech-item .tech-fallback-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+/* Tooltip */
+.tech-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    width: max-content;
+    max-width: 220px;
+    background-color: var(--ink);
+    color: var(--card-header-text);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 10px 24px var(--card-bg-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+    text-align: left;
+}
+
+.tech-item:hover .tech-tooltip,
+.tech-item:focus-within .tech-tooltip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tech-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+}
+
+.tech-tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.tech-tooltip-header i {
+    font-size: 1.4rem;
+}
+
+.tech-tooltip-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Lora', serif;
+}
+
+.tech-tooltip-yoe {
+    font-size: 0.75rem;
+    color: rgba(244, 242, 255, 0.75);
+    margin-bottom: 8px;
+}
+
+
+
+.tech-tooltip-projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tech-tooltip-projects li a,
+.tech-tooltip-projects li span {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: var(--accent-violet);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.tech-tooltip-projects li a:hover {
+    filter: brightness(1.15);
+}
+
+.tech-tooltip-no-projects {
+    display: none; /* shown via JS only if no projects exist */
+    font-size: 0.7rem;
+    color: rgba(244, 242, 255, 0.6);
+    font-style: italic;
+}
+

@@ -1,0 +1,141 @@
+/* ===========================
+   AWARDS TIMELINE
+   =========================== */
+
+.awards-scroll-container {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-block: 1.5rem;      /* was 1rem */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.awards-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.awards-track {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    position: relative;
+    width: max-content;
+    padding-inline: 48px;
+    margin-inline: auto;
+}
+
+.awards-track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 72px;               /* was 52px — recalculated: award-below(56px) + half dot-row(16px) */
+    height: 2px;
+    background-color: rgba(35, 33, 66, 0.15);
+    z-index: 0;
+}
+
+.award-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;               /* was 140px */
+    flex-shrink: 0;
+    cursor: default;
+    position: relative;
+}
+
+.award-node:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+.award-above {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;                   /* was 6px */
+    padding-bottom: 16px;       /* was 12px */
+    text-align: center;
+}
+
+.award-logo {
+    width: 52px;                /* was 36px */
+    height: 52px;               /* was 36px */
+    border-radius: 10px;        /* was 8px */
+    background-color: var(--shell-bg);
+    border: 1px solid rgba(35, 33, 66, 0.12);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.award-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;               /* was 3px */
+}
+
+.award-title {
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;         /* was 0.8rem */
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.award-org {
+    font-size: 0.82rem;         /* was 0.7rem */
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.award-dot-row {
+    height: 32px;               /* was 24px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+}
+
+.award-dot {
+    width: 16px;                /* was 12px */
+    height: 16px;               /* was 12px */
+    border-radius: 50%;
+    background-color: var(--accent-violet);
+    border: 2px solid var(--page-bg);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.award-node.accent-violet .award-dot { background-color: var(--accent-violet); }
+.award-node.accent-coral  .award-dot { background-color: var(--accent-coral);  }
+.award-node.accent-teal   .award-dot { background-color: var(--accent-teal);   }
+.award-node.accent-plum   .award-dot { background-color: var(--accent-plum);   }
+
+.award-node:hover .award-dot,
+.award-node:focus-visible .award-dot {
+    transform: scale(1.4);
+}
+
+.award-below {
+    height: 56px;               /* was 40px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;          /* was 8px */
+}
+
+.award-year {
+    font-size: 0.92rem;         /* was 0.78rem */
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+}
+

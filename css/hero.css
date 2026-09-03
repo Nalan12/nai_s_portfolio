@@ -1,0 +1,112 @@
+/* ===========================
+   HERO LINKS (LinkedIn, GitHub)
+   =========================== */
+
+#hero-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: -48px;          /* pulls up closer to the headline */
+    margin-bottom: 80px;
+}
+
+.hero-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 2px solid rgba(35, 33, 66, 0.2);
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px var(--card-bg-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-link-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--card-bg-shadow);
+    border-color: var(--accent-violet);
+}
+
+.hero-link-btn:active {
+    transform: scale(0.97);
+}
+
+.hero-link-btn:focus-visible {
+    outline: 3px solid var(--accent-violet);
+    outline-offset: 3px;
+}
+
+.hero-link-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ===========================
+   COLOR PALETTE - ROOT VARIABLES
+   =========================== */
+/* ===========================
+   GLOBAL & OVERARCHING STYLES
+   =========================== */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    background-color: var(--page-bg);
+    margin: 0;
+    /* padding: 0; */
+    padding-top: 80px;
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-family: "Lora", serif;
+}
+
+h2 {
+    font-family: "Lora", serif;
+    font-size: 32px;
+    border-bottom: 1px solid var(--header-border);
+    padding-bottom: 5px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: 10px 0;
+}
+
+/* ===========================
+   HEADLINE SECTION
+   =========================== */
+.headline {
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 60px;
+    font-style: normal;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+
